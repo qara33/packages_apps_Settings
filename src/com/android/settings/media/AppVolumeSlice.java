@@ -67,9 +67,9 @@ public class AppVolumeSlice implements CustomSliceable {
     public void onNotifyChange(Intent intent) {
         final int newPosition = intent.getIntExtra(EXTRA_RANGE_VALUE, -1);
         final String packageName = intent.getStringExtra(PACKAGE_NAME);
-        if (!TextUtils.isEmpty(packageName)) {
-            mAudioManager.setAppVolume(packageName, newPosition / 100.0f);
-            return;
+        if (!TextUtils.isEmpty(packageName) && newPosition >= 0) {
+            final float volume = Math.min(1.0f, Math.max(0.0f, newPosition / 100.0f));
+            mAudioManager.setAppVolume(packageName, volume);
         }
     }
 
@@ -110,10 +110,11 @@ public class AppVolumeSlice implements CustomSliceable {
     private IconCompat getApplicationIcon(String packageName) {
         PackageManager pm = mContext.getPackageManager();
         try {
-            ApplicationInfo ai = pm.getApplicationInfo(packageName, 0);
-            Resources resources = pm.getResourcesForApplication(ai);
-            IconCompat icon = IconCompat.createWithResource(resources, packageName, ai.icon);
-            return icon;
+            ApplicationInfo ai = pm.getApplicationInfo(packageName, PackageManager.MATCH_ANY_USER);
+            if (ai.icon != 0) {
+                Resources resources = pm.getResourcesForApplication(ai);
+                return IconCompat.createWithResource(resources, packageName, ai.icon);
+            }
         } catch (PackageManager.NameNotFoundException e) {
             Log.e(TAG, "Failed to get icon of " + packageName, e);
         }
