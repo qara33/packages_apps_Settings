@@ -182,19 +182,19 @@ public class PrivateDnsModeDialogPreference extends CustomDialogPreferenceCompat
                     context.getString(R.string.private_dns_hostname_quad9_ecs);
             final String quad9unsecuredecsHostname =
                     context.getString(R.string.private_dns_hostname_quad9_unsecured_ecs);
-            if (privateDnsHostname.equals(cloudflareHostname)) {
+            if (cloudflareHostname.equals(privateDnsHostname)) {
                 mMode = PRIVATE_DNS_MODE_CLOUDFLARE;
-            } else if (privateDnsHostname.equals(cloudflareblockmalwareHostname)) {
+            } else if (cloudflareblockmalwareHostname.equals(privateDnsHostname)) {
                 mMode = PRIVATE_DNS_MODE_CLOUDFLARE_BLOCK_MALWARE;
-            } else if (privateDnsHostname.equals(cloudflareblockmalwareandadultcontentHostname)) {
+            } else if (cloudflareblockmalwareandadultcontentHostname.equals(privateDnsHostname)) {
                 mMode = PRIVATE_DNS_MODE_CLOUDFLARE_BLOCK_MALWARE_AND_ADULT_CONTENT;
-            } else if (privateDnsHostname.equals(adguardHostname)) {
+            } else if (adguardHostname.equals(privateDnsHostname)) {
                 mMode = PRIVATE_DNS_MODE_ADGUARD;
-            } else if (privateDnsHostname.equals(opendnsHostname)) {
+            } else if (opendnsHostname.equals(privateDnsHostname)) {
                 mMode = PRIVATE_DNS_MODE_OPEN_DNS;
-            } else if (privateDnsHostname.equals(cleanbrowsingHostname)) {
+            } else if (cleanbrowsingHostname.equals(privateDnsHostname)) {
                 mMode = PRIVATE_DNS_MODE_CLEANBROWSING;
-            } else if (privateDnsHostname.equals(quad9Hostname)) {
+            } else if (quad9Hostname.equals(privateDnsHostname)) {
                 mMode = PRIVATE_DNS_MODE_QUAD9;
             } else if (privateDnsHostname.equals(quad9unsecuredHostname)) {
                 mMode = PRIVATE_DNS_MODE_QUAD9_UNSECURED;
@@ -251,7 +251,9 @@ public class PrivateDnsModeDialogPreference extends CustomDialogPreferenceCompat
         mHostnameLayout = view.findViewById(R.id.private_dns_mode_provider_hostname_layout);
         mHostnameText = view.findViewById(R.id.private_dns_mode_provider_hostname);
         if (mHostnameText != null) {
-            mHostnameText.setText(ConnectivitySettingsManager.getPrivateDnsHostname(context));
+            String live = ConnectivitySettingsManager.getPrivateDnsHostname(context);
+            String backup = context.getSharedPreferences("dns_prefs", 0).getString("last_custom_dns", "");
+            mHostnameText.setText(live != null && !live.isEmpty() ? live : backup);
             mHostnameText.addTextChangedListener(this);
         }
 
@@ -300,8 +302,36 @@ public class PrivateDnsModeDialogPreference extends CustomDialogPreferenceCompat
             mMode = PRIVATE_DNS_MODE_OPPORTUNISTIC;
         } else if (checkedId == R.id.private_dns_mode_provider) {
             mMode = PRIVATE_DNS_MODE_PROVIDER_HOSTNAME;
+            if (mHostnameText != null) {
+                CharSequence existing = mHostnameText.getText();
+                String current = existing == null ? "" : existing.toString().trim();
+                if (current.isEmpty() || isBuiltInHostname(getContext(), current)) {
+                    String backup = getContext().getSharedPreferences("dns_prefs", 0)
+                            .getString("last_custom_dns", "");
+                    if (!backup.isEmpty()) {
+                        mHostnameText.setText(backup);
+                    }
+                }
+            }
         }
         updateDialogInfo();
+    }
+
+    private static boolean isBuiltInHostname(Context context, String hostname) {
+        return hostname.equals(context.getString(R.string.private_dns_hostname_cloudflare))
+                || hostname.equals(
+                        context.getString(R.string.private_dns_hostname_cloudflare_block_malware))
+                || hostname.equals(context.getString(
+                        R.string.private_dns_hostname_cloudflare_block_malware_and_adult_content))
+                || hostname.equals(context.getString(R.string.private_dns_hostname_adguard))
+                || hostname.equals(context.getString(R.string.private_dns_hostname_open_dns))
+                || hostname.equals(context.getString(R.string.private_dns_hostname_cleanbrowsing))
+                || hostname.equals(context.getString(R.string.private_dns_hostname_quad9))
+                || hostname.equals(
+                        context.getString(R.string.private_dns_hostname_quad9_unsecured))
+                || hostname.equals(context.getString(R.string.private_dns_hostname_quad9_ecs))
+                || hostname.equals(
+                        context.getString(R.string.private_dns_hostname_quad9_unsecured_ecs));
     }
 
     @Override
@@ -386,6 +416,7 @@ public class PrivateDnsModeDialogPreference extends CustomDialogPreferenceCompat
 
             ConnectivitySettingsManager.setPrivateDnsHostname(context,
                     mHostnameText.getText().toString());
+            context.getSharedPreferences("dns_prefs", 0).edit().putString("last_custom_dns", mHostnameText.getText().toString()).apply();
         } else if (mMode == PRIVATE_DNS_MODE_CLOUDFLARE) {
             final String cloudflareHostname =
                     context.getString(R.string.private_dns_hostname_cloudflare);
