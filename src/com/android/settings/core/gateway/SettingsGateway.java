@@ -48,6 +48,7 @@ import com.android.settings.applications.AppDashboardFragment;
 import com.android.settings.applications.AppStorageSettings;
 import com.android.settings.applications.ProcessStatsSummary;
 import com.android.settings.applications.ProcessStatsUi;
+import com.android.settings.applications.RunningServices;
 import com.android.settings.applications.UsageAccessDetails;
 import com.android.settings.applications.appcompat.UserAspectRatioDetails;
 import com.android.settings.applications.appinfo.AlarmsAndRemindersDetails;
@@ -213,6 +214,7 @@ import com.android.settings.wallpaper.WallpaperTypeSettings;
 import com.android.settings.webview.WebViewAppPicker;
 import com.android.settings.wfd.WifiDisplaySettings;
 import com.android.settings.wifi.ConfigureWifiSettings;
+import com.android.settings.security.applock.AppLockSettings;
 import com.android.settings.wifi.WifiAPITest;
 import com.android.settings.wifi.WifiInfo;
 import com.android.settings.wifi.calling.WifiCallingDisclaimerFragment;
@@ -221,6 +223,19 @@ import com.android.settings.wifi.details.WifiNetworkDetailsFragment;
 import com.android.settings.wifi.p2p.WifiP2pSettings;
 import com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2;
 import com.android.settings.wifi.tether.WifiTetherSettings;
+
+import com.losplus.extra.AppFirewallFragment;
+import com.losplus.extra.DynamicBarEventsFragment;
+import com.losplus.extra.DynamicBarSettingsFragment;
+import com.losplus.extra.FakeLocationAppsFragment;
+import com.losplus.extra.GesturesSettingsFragment;
+import com.losplus.extra.HideAppListFragment;
+import com.losplus.extra.HideDevStatusFragment;
+import com.losplus.extra.InterfaceSettingsFragment;
+import com.losplus.extra.MiscSettingsFragment;
+import com.losplus.extra.PlusExtra;
+import com.losplus.extra.PrivacySettingsFragment;
+import com.losplus.extra.SensorBlockFragment;
 
 public class SettingsGateway {
 
@@ -432,6 +447,20 @@ public class SettingsGateway {
             SummarizationPreferenceFragment.class.getName(),
             SafetyCenterFragment.class.getName(),
             SafetyCenterQsFragment.class.getName(),
+            PlusExtra.class.getName(),
+            InterfaceSettingsFragment.class.getName(),
+            DynamicBarSettingsFragment.class.getName(),
+            GesturesSettingsFragment.class.getName(),
+            PrivacySettingsFragment.class.getName(),
+            AppFirewallFragment.class.getName(),
+            DynamicBarEventsFragment.class.getName(),
+            MiscSettingsFragment.class.getName(),
+            HideAppListFragment.class.getName(),
+            HideDevStatusFragment.class.getName(),
+            SensorBlockFragment.class.getName(),
+            FakeLocationAppsFragment.class.getName(),
+            AppLockSettings.class.getName(),
+            RunningServices.class.getName(),
     };
 
     public static final String[] SETTINGS_FOR_RESTRICTED = {

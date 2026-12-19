@@ -20,6 +20,13 @@
     android:key="system_dashboard_screen"
     android:title="@string/header_category_system">
 
+    <Preference
+        android:key="plus_extra_settings"
+        android:title="@string/plus_extra_title"
+        android:icon="@drawable/ic_settings_miscs"
+        android:order="-410"
+        android:fragment="com.losplus.extra.PlusExtra"/>
+
     <PreferenceCategory
         android:key="software_update_category"
         android:title="@string/update_device_category_title"
