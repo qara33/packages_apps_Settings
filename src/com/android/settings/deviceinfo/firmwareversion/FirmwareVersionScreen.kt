@@ -75,7 +75,6 @@ open class FirmwareVersionScreen : PreferenceScreenMixin, PreferenceSummaryProvi
             +SecurityPatchLevelPreference()
             +LineageVendorSecurityPatchLevelPreference()
             +PlusMaintainerPreference()
-            +MainlineModuleVersionPreference()
             +BasebandVersionPreference()
             +KernelVersionPreference()
             +LineageBuildDatePreference()
