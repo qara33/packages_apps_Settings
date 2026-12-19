@@ -55,6 +55,8 @@ android_library {
     srcs: [
         "src/**/*.java",
         "src/**/*.kt",
+        "PlusExtra/src/**/*.java",
+        "PlusExtra/src/**/*.kt",
     ],
     exclude_srcs: [
         "src/com/android/settings/biometrics/fingerprint2/lib/**/*.kt",
@@ -65,6 +67,7 @@ android_library {
         "res",
         "res-export", // for external usage
         "res-product",
+        "PlusExtra/res",
     ],
     optional_uses_libs: ["com.android.extensions.appfunctions"],
     static_libs: [

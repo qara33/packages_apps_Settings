@@ -80,3 +80,7 @@
 
 # Keep the device state AppFunction schema
 -keep class com.google.android.appfunctions.schema.common.v1.devicestate.** { *; }
+
+# LOS+ PlusExtra
+-keep class com.losplus.extra.** { *; }
+-keep class com.crdroid.settings.preferences.** { *; }
