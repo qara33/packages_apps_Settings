@@ -12,4 +12,7 @@
     <string name="plus_maintainer">Maintainer</string>
     <string name="plus_maintainer_purpose">Shows the device maintainer for this LOS+ build</string>
 
+    <!-- Radio Info -->
+    <string name="radio_info_title">Radio info</string>
+
 </resources>
