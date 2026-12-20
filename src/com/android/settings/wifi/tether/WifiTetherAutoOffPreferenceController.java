@@ -70,6 +70,11 @@ public class WifiTetherAutoOffPreferenceController extends BasePreferenceControl
         return settingsOn ? softApConfiguration.getShutdownTimeoutMillis() : 0;
     }
 
+    public boolean isEnabled() {
+        final SoftApConfiguration config = mWifiManager.getSoftApConfiguration();
+        return config.isAutoShutdownEnabled() && config.getShutdownTimeoutMillis() != 0;
+    }
+
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         final long timeout;
@@ -94,9 +99,13 @@ public class WifiTetherAutoOffPreferenceController extends BasePreferenceControl
     }
 
     private void setShutdownTimeout(SoftApConfiguration.Builder builder, long timeout) {
-        builder.setAutoShutdownEnabled(timeout > 0);
-        if (timeout > 0) {
-            builder.setShutdownTimeoutMillis(timeout);
+        if (timeout == 0) {
+            builder.setAutoShutdownEnabled(false);
+        } else {
+            builder.setAutoShutdownEnabled(true);
+            if (timeout > 0) {
+                builder.setShutdownTimeoutMillis(timeout);
+            }
         }
         updateDisplay(timeout);
     }
@@ -111,6 +120,10 @@ public class WifiTetherAutoOffPreferenceController extends BasePreferenceControl
             final int index = mPreference.findIndexOfValue(String.valueOf(timeout));
             if (timeout > 0 && index >= 0) {
                 mPreference.setSummary(mPreference.getEntries()[index]);
+            } else if (timeout < 0) {
+                // Platform default timeout is enabled; keep summary accurate.
+                mPreference.setSummary(mContext.getResources().getString(
+                    R.string.wifi_hotspot_auto_off_summary));
             } else {
                 mPreference.setSummary(mContext.getResources().getString(
                     R.string.wifi_hotspot_auto_off_summary));
