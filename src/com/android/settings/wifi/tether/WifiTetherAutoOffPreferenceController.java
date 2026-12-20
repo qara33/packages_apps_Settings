@@ -70,6 +70,10 @@ public class WifiTetherAutoOffPreferenceController extends BasePreferenceControl
         return settingsOn ? softApConfiguration.getShutdownTimeoutMillis() : 0;
     }
 
+    public boolean isEnabled() {
+        return getAutoOffTimeout() > 0;
+    }
+
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         final long timeout;
