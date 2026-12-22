@@ -48,8 +48,6 @@ class AppDisableButton(
 
     @Composable
     fun getActionButton(app: ApplicationInfo): ActionButton? {
-        if (!app.isSystemApp) return null
-
         return when {
             app.enabled && !app.isDisabledUntilUsed -> {
                 disableButton(app)
