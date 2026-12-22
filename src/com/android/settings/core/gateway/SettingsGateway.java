@@ -222,6 +222,7 @@ import com.android.settings.wifi.p2p.WifiP2pSettings;
 import com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2;
 import com.android.settings.wifi.tether.WifiTetherSettings;
 
+import com.losplus.extra.HideDevStatusFragment;
 import com.losplus.extra.PlusExtra;
 
 public class SettingsGateway {
@@ -435,6 +436,7 @@ public class SettingsGateway {
             SafetyCenterFragment.class.getName(),
             SafetyCenterQsFragment.class.getName(),
             PlusExtra.class.getName(),
+            HideDevStatusFragment.class.getName(),
     };
 
     public static final String[] SETTINGS_FOR_RESTRICTED = {
