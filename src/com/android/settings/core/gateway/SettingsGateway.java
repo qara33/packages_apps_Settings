@@ -225,6 +225,7 @@ import com.android.settings.wifi.tether.WifiTetherSettings;
 import com.losplus.extra.HideAppListFragment;
 import com.losplus.extra.HideDevStatusFragment;
 import com.losplus.extra.PlusExtra;
+import com.losplus.extra.SensorBlockFragment;
 
 public class SettingsGateway {
 
@@ -439,6 +440,7 @@ public class SettingsGateway {
             PlusExtra.class.getName(),
             HideAppListFragment.class.getName(),
             HideDevStatusFragment.class.getName(),
+            SensorBlockFragment.class.getName(),
     };
 
     public static final String[] SETTINGS_FOR_RESTRICTED = {
