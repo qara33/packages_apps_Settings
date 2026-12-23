@@ -222,9 +222,14 @@ import com.android.settings.wifi.p2p.WifiP2pSettings;
 import com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2;
 import com.android.settings.wifi.tether.WifiTetherSettings;
 
+import com.losplus.extra.DynamicBarSettingsFragment;
+import com.losplus.extra.GesturesSettingsFragment;
 import com.losplus.extra.HideAppListFragment;
 import com.losplus.extra.HideDevStatusFragment;
+import com.losplus.extra.InterfaceSettingsFragment;
+import com.losplus.extra.MiscSettingsFragment;
 import com.losplus.extra.PlusExtra;
+import com.losplus.extra.PrivacySettingsFragment;
 import com.losplus.extra.SensorBlockFragment;
 
 public class SettingsGateway {
@@ -438,6 +443,11 @@ public class SettingsGateway {
             SafetyCenterFragment.class.getName(),
             SafetyCenterQsFragment.class.getName(),
             PlusExtra.class.getName(),
+            InterfaceSettingsFragment.class.getName(),
+            DynamicBarSettingsFragment.class.getName(),
+            GesturesSettingsFragment.class.getName(),
+            PrivacySettingsFragment.class.getName(),
+            MiscSettingsFragment.class.getName(),
             HideAppListFragment.class.getName(),
             HideDevStatusFragment.class.getName(),
             SensorBlockFragment.class.getName(),
