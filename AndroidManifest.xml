@@ -3153,7 +3153,8 @@
             android:screenOrientation="portrait"/>
 
         <activity android:name=".biometrics.face.FaceEnrollFinish"
-            android:exported="false"
+            android:exported="true"
+            android:permission="android.permission.MANAGE_BIOMETRIC"
             android:theme="@style/GlifV4Theme.DayNight"
             android:screenOrientation="portrait"/>
 
