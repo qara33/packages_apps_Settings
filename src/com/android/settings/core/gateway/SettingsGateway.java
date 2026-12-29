@@ -236,6 +236,11 @@ import com.losplus.extra.MiscSettingsFragment;
 import com.losplus.extra.PlusExtra;
 import com.losplus.extra.PrivacySettingsFragment;
 import com.losplus.extra.SensorBlockFragment;
+import com.losplus.extra.spoofing.GameSpoofing;
+import com.losplus.extra.spoofing.PlayIntegrityFix;
+import com.losplus.extra.spoofing.SpoofingSettingsFragment;
+import com.losplus.extra.spoofing.TrickyStore;
+import com.losplus.extra.spoofing.TrickyStoreAppSettings;
 
 public class SettingsGateway {
 
@@ -459,6 +464,11 @@ public class SettingsGateway {
             HideDevStatusFragment.class.getName(),
             SensorBlockFragment.class.getName(),
             FakeLocationAppsFragment.class.getName(),
+            SpoofingSettingsFragment.class.getName(),
+            PlayIntegrityFix.class.getName(),
+            TrickyStore.class.getName(),
+            TrickyStoreAppSettings.class.getName(),
+            GameSpoofing.class.getName(),
             AppLockSettings.class.getName(),
             RunningServices.class.getName(),
     };
