@@ -469,26 +469,27 @@ public final class DatabaseUtils {
 
     /** Clears all out-of-date data in the battery usage database. */
     public static void clearExpiredDataIfNeeded(Context context) {
-        AsyncTask.execute(
-                () -> {
-                    try {
-                        final int dataRetentionDays =
-                                FeatureFactory.getFeatureFactory()
-                                        .getPowerUsageFeatureProvider().getDataRetentionDays();
-                        final BatteryStateDatabase database =
-                                BatteryStateDatabase.getInstance(context.getApplicationContext());
-                        final long earliestTimestamp =
-                                Clock.systemUTC().millis()
-                                        - Duration.ofDays(dataRetentionDays).toMillis();
-                        database.appUsageEventDao().clearAllBefore(earliestTimestamp);
-                        database.batteryEventDao().clearAllBefore(earliestTimestamp);
-                        database.batteryStateDao().clearAllBefore(earliestTimestamp);
-                        database.batteryUsageSlotDao().clearAllBefore(earliestTimestamp);
-                        database.batteryReattributeDao().clearAllBefore(earliestTimestamp);
-                    } catch (RuntimeException e) {
-                        Log.e(TAG, "clearAllBefore() failed", e);
-                    }
-                });
+        AsyncTask.execute(() -> clearExpiredDataIfNeededSync(context));
+    }
+
+    static void clearExpiredDataIfNeededSync(Context context) {
+        try {
+            final int dataRetentionDays =
+                    FeatureFactory.getFeatureFactory()
+                            .getPowerUsageFeatureProvider().getDataRetentionDays();
+            final BatteryStateDatabase database =
+                    BatteryStateDatabase.getInstance(context.getApplicationContext());
+            final long earliestTimestamp =
+                    Clock.systemUTC().millis()
+                            - Duration.ofDays(dataRetentionDays).toMillis();
+            database.appUsageEventDao().clearAllBefore(earliestTimestamp);
+            database.batteryEventDao().clearAllBefore(earliestTimestamp);
+            database.batteryStateDao().clearAllBefore(earliestTimestamp);
+            database.batteryUsageSlotDao().clearAllBefore(earliestTimestamp);
+            database.batteryReattributeDao().clearAllBefore(earliestTimestamp);
+        } catch (RuntimeException e) {
+            Log.e(TAG, "clearAllBefore() failed", e);
+        }
     }
 
     /** Clears data after new updated time and refresh periodic job. */

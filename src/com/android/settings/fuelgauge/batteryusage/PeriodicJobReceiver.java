@@ -62,12 +62,15 @@ public final class PeriodicJobReceiver extends BroadcastReceiver {
                 context,
                 /* isFullChargeStart= */ false,
                 () -> {
-                    if (pendingResult != null) {
-                        pendingResult.finish();
+                    try {
+                        DatabaseUtils.clearExpiredDataIfNeededSync(context);
+                    } finally {
+                        if (pendingResult != null) {
+                            pendingResult.finish();
+                        }
                     }
                 });
         Log.d(TAG, "refresh periodic job from action=" + action);
         PeriodicJobManager.getInstance(context).refreshJob(/* fromBoot= */ false);
-        DatabaseUtils.clearExpiredDataIfNeeded(context);
     }
 }
