@@ -180,7 +180,7 @@ public class AppLockSettings extends SettingsPreferenceFragment {
         }
         final BiometricPrompt prompt = new BiometricPrompt.Builder(requireContext())
                 .setTitle(getString(R.string.app_lock_settings_title))
-                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG
+                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK
                         | BiometricManager.Authenticators.DEVICE_CREDENTIAL)
                 .build();
         if (mAuthCancelSignal != null) {
